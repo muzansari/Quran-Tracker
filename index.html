@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123d32">
+<title>Quran Tracker | 16–31 December 2026</title>
+<style>
+:root{--green:#123d32;--green2:#246b52;--gold:#c9a45c;--blue:#3b7ea1;--bg:#f4f6f1;--card:#fff;--muted:#69776f;--line:#e3e9e2;--ink:#203029}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:linear-gradient(140deg,#10382f,#28674f);color:white;text-align:center;padding:32px 16px 42px}.moon{font-size:29px;color:#e6c77f}h1{font-size:clamp(27px,5vw,38px);margin:8px 0 2px}header h2.sub1{color:#e6c77f;font-size:clamp(17px,3.2vw,21px);margin:0 0 4px;font-weight:650}header h3{margin:4px 0 10px;font-size:15px;font-weight:600;color:#e4eee8}header p{margin:6px auto;color:#e4eee8;max-width:560px;line-height:1.5;font-size:14px}
+main{max-width:900px;margin:-20px auto 40px;padding:0 13px}.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:19px;margin:15px 0;box-shadow:0 5px 20px #193d300c}
+h2{color:var(--green);font-size:20px;margin:0 0 5px}.hint{font-size:13px;color:var(--muted);margin:0 0 16px;line-height:1.5}
+.daycard{border:1px solid var(--line);border-radius:14px;padding:15px;margin:12px 0}.dayhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}.dayhead strong{color:var(--green);font-size:16px}.saved{font-size:11px;color:var(--green2);background:#edf5ef;border-radius:20px;padding:5px 8px}
+.question{font-weight:650;font-size:14px;margin-bottom:10px}
+.acts{display:grid;gap:8px}
+.act{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:11px 12px;cursor:pointer;background:#fff}
+.act .num{font-size:20px;font-weight:800;color:#b9c7be;min-width:28px}
+.act .txt{flex:1;min-width:0}.act .txt b{display:block;font-size:14px;color:var(--ink)}.act .txt small{display:block;font-size:12px;color:var(--muted);margin-top:2px;line-height:1.4}
+.act input{width:22px;height:22px;accent-color:var(--green2);margin:0;flex:none}
+.act:has(input:checked){background:#edf6f0;border:2px solid var(--green2);padding:10px 11px}.act:has(input:checked) .num{color:var(--green2)}
+.act:has(input:disabled){opacity:.55;cursor:not-allowed}
+.dayactions{display:flex;justify-content:flex-end;margin-top:11px}button{background:var(--green);color:#fff;border:0;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer;font-size:13px}button:disabled{opacity:.4;cursor:not-allowed}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.metric{background:#f6f8f5;border:1px solid var(--line);border-radius:13px;padding:13px}.metric b{display:block;font-size:25px;color:var(--green)}.metric span{font-size:12px;color:var(--muted)}
+.barrow{display:grid;grid-template-columns:90px 1fr 70px;align-items:center;gap:8px;margin:13px 0;font-size:13px}.barrow span{text-align:right}.track{height:11px;background:#edf0ec;border-radius:20px;overflow:hidden}.fill{height:100%;border-radius:20px}
+.rec{background:#246b52}.trn{background:#c9a45c}.taf{background:#3b7ea1}
+table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}td,th{padding:9px 7px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}th{color:var(--muted)}.scroll{overflow-x:auto}.note{font-size:12px;color:var(--muted);line-height:1.6}#saveStatus{padding:10px 12px;border-radius:10px;background:#edf5ef;color:#185b3f;margin:0 0 12px;font-size:13px;font-weight:650;min-height:40px}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:18px;line-height:1.7}footer .tag{display:block;color:var(--green);font-weight:700;margin-top:12px}
+@media(min-width:650px){.metrics{grid-template-columns:repeat(4,1fr)}.daycard{padding:17px}}@media(max-width:420px){.daycard{padding:12px}.act{padding:10px 9px;gap:9px}.act:has(input:checked){padding:9px 8px}.barrow{grid-template-columns:78px 1fr 62px}}
+.sync{font-size:12px;color:var(--muted);margin:-6px 0 14px}.sync.bad{color:#9a4a2c}
+.future-note{font-size:12px;color:var(--muted);margin-top:8px}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:6px}
+@media(min-width:520px){.strip{grid-template-columns:repeat(8,1fr)}}
+.cell{border-radius:10px;border:1px solid var(--line);background:#f6f8f5;padding:7px 5px 8px;text-align:center}
+.cell .dn{display:block;font-size:12px;font-weight:700;color:var(--green);margin-bottom:6px}
+.cell.future .dn{color:var(--muted);opacity:.6}
+.tri{display:flex;gap:3px;justify-content:center}.tri i{display:block;flex:1;max-width:14px;height:8px;border-radius:3px;background:#dfe5de}
+.tri i.on.rec{background:#246b52}.tri i.on.trn{background:#c9a45c}.tri i.on.taf{background:#3b7ea1}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);margin:12px 0 0}.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.sub{font-size:13px;font-weight:650;color:var(--green);margin:20px 0 4px}
+</style>
+</head>
+<body>
+<header>
+<div class="moon">☾</div>
+<h1>Quran Tracker</h1>
+<h2 class="sub1">16–31 December 2026</h2>
+<h3>16 Days of Quran Engagement</h3>
+<p><i>Reconnect with the Quran. Read, Understand and Reflect.</i></p>
+<p>Make the Quran a daily part of your life. Track your progress every day and see how consistently you engage with the Book of Allah.</p>
+</header>
+<main>
+<section class="panel">
+<h2>Daily Quran Activities</h2>
+<p class="hint">Select all the activities you have completed for each date. You can select multiple activities on the same day. Update your selections and tap Save Progress.</p>
+<div id="saveStatus" role="status" aria-live="polite">The tracker is ready. Tick your activities below and tap Save Progress.</div>
+<div id="days"></div>
+<p class="note" id="modeNote"></p>
+</section>
+
+<section class="panel" id="dashboard">
+<h2>Overall Quran Engagement Statistics</h2><p class="hint">Combined activity completion statistics from all participants using this tracker.</p>
+<div class="sync" id="syncInfo"></div>
+<div class="metrics">
+<div class="metric"><b id="total">0</b><span>Total Activities Completed</span></div>
+<div class="metric"><b id="cRec">0</b><span>Quran Recitation</span></div>
+<div class="metric"><b id="cTrn">0</b><span>Quran Translation</span></div>
+<div class="metric"><b id="cTaf">0</b><span>Quran Tafsir</span></div>
+</div>
+<div id="bars" style="margin-top:18px"></div>
+<p class="note" id="barNote"></p>
+</section>
+
+<section class="panel"><h2>Day-wise Quran Engagement</h2><p class="hint">See how many participants completed each Quran activity on each date. Total is the combined number of activity completions.</p>
+<div class="scroll"><table><thead><tr><th>Date</th><th>Recitation</th><th>Translation</th><th>Tafsir</th><th>Total</th></tr></thead><tbody id="stats"></tbody></table></div></section>
+
+<section class="panel" id="myStats">
+<h2>My Quran Engagement Dashboard</h2><p class="hint">Review your personal Quran engagement throughout these 16 days. Your individual progress is saved on your device.</p>
+<div class="metrics">
+<div class="metric"><b id="myR">0 / 16</b><span>Quran Recitation</span></div>
+<div class="metric"><b id="myT">0 / 16</b><span>Quran Translation</span></div>
+<div class="metric"><b id="myF">0 / 16</b><span>Quran Tafsir</span></div>
+<div class="metric"><b id="myAll">0 / 48</b><span>Total Activities</span></div>
+</div>
+<div id="myBars" style="margin-top:18px"></div>
+<div class="sub">Your 16 days</div>
+<div class="strip" id="myStrip"></div>
+<div class="legend"><span><i style="background:#246b52"></i>Recitation</span><span><i style="background:#c9a45c"></i>Translation</span><span><i style="background:#3b7ea1"></i>Tafsir</span><span><i style="background:#dfe5de"></i>Not completed</span></div>
+<p class="note">Each date shows three small bars, in the order Recitation, Translation, Tafsir. A coloured bar means that activity was completed.</p>
+</section>
+
+<footer>
+<em>May Allah make the Quran the light of our hearts, the guidance of our lives and a source of success in this world and the Hereafter. May He grant us the ability to read, understand, reflect upon and live by the Quran. Aameen.</em>
+<span class="tag">Quran Tracker 2026 · Read • Understand • Reflect · 16 Days | 16–31 December</span>
+<em>Every day, a step closer to the Quran.</em>
+</footer>
+</main>
+<script>
+(function(){
+"use strict";
+
+/* ====== SETUP: Firebase Realtime Database URL ======
+   Quran Tracker data is stored under its own path (/quran2026), separate from the old Fajr data (/votes).
+   If your database rules only allow /votes, add a rule for /quran2026 (or point DB_URL to a new database).
+   Leave DB_URL empty to run in local-only mode (progress stays on this device). */
+var DB_URL = "https://qur-an-tracker-48a18-default-rtdb.asia-southeast1.firebasedatabase.app/";
+var DB_PATH = "quran2026/days";
+/* ===================================================== */
+
+var LOCAL_KEY="quran_tracker_2026_mine_v1";
+var UID_KEY="quran_tracker_2026_uid_v1";
+var POLL_MS=30000;
+var ACTS=[
+  {k:"r", cls:"rec", short:"Recitation",  name:"Quran Recitation (Tilawat)",              q:"Did you recite the Quran today?"},
+  {k:"tr",cls:"trn", short:"Translation", name:"Quran Translation (Tarjuma)",             q:"Did you read the translation of the Quran today?"},
+  {k:"tf",cls:"taf", short:"Tafsir",      name:"Quran Tafsir (Understanding & Reflection)",q:"Did you study Quran Tafsir and reflect on its meaning today?"}
+];
+var dates=[];
+for(var i=16;i<=31;i++){dates.push("2026-12-"+String(i).padStart(2,"0"));}
+var DB=(DB_URL||"").replace(/\/+$/,"");
+var online=!!DB;
+var mine={};     // my progress on this device: {date:{r,tr,tf,t,s}}  s=true once synced
+var shared={};   // all participants from server: {date:{uid:{r,tr,tf,t}}}
+var dirty={};    // dates whose checkboxes have unsaved changes
+var lastSync=null, syncFailed=false;
+
+function ord(n){var v=n%100;if(v>=11&&v<=13)return n+"th";switch(n%10){case 1:return n+"st";case 2:return n+"nd";case 3:return n+"rd";default:return n+"th";}}
+function dayNum(d){return Number(d.slice(-2));}
+function pad2(n){return String(n).padStart(2,"0");}
+
+function getUid(){
+  var id=null;
+  try{id=localStorage.getItem(UID_KEY);}catch(e){}
+  if(id&&/^[a-z0-9]{8,40}$/.test(id))return id;
+  var a=new Uint8Array(12),s="";
+  (window.crypto||window.msCrypto).getRandomValues(a);
+  for(var k=0;k<a.length;k++)s+=(a[k]%36).toString(36);
+  id="u"+s;
+  try{localStorage.setItem(UID_KEY,id);}catch(e){}
+  return id;
+}
+var uid=getUid();
+
+function readMine(){
+  try{var s=localStorage.getItem(LOCAL_KEY);if(s){var p=JSON.parse(s);if(p&&typeof p==="object")mine=p;}}catch(e){}
+}
+function saveMine(){
+  try{localStorage.setItem(LOCAL_KEY,JSON.stringify(mine));return true;}catch(e){return false;}
+}
+function indiaToday(){
+  try{
+    var parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+    var p={};parts.forEach(function(x){p[x.type]=x.value;});
+    return p.year+"-"+p.month+"-"+p.day;
+  }catch(e){return "2026-12-16";}
+}
+function isRec(x){return x&&typeof x==="object";}
+
+/* ---------- build the day cards once ---------- */
+function buildCards(){
+  var html="";
+  dates.forEach(function(d){
+    var n=dayNum(d);
+    html+='<article class="daycard" id="card-'+d+'" data-date="'+d+'">'+
+    '<div class="dayhead"><strong>'+ord(n)+' December 2026</strong><span class="saved" id="saved-'+d+'" hidden></span></div>'+
+    '<div class="question">Which Quran activities did you complete today?</div>'+
+    '<div class="acts">'+
+    ACTS.map(function(a,idx){
+      return '<label class="act"><span class="num">0'+(idx+1)+'</span><span class="txt"><b>'+a.name+'</b><small>'+a.q+'</small></span>'+
+             '<input type="checkbox" data-act="'+a.k+'" aria-label="'+a.name+'"></label>';
+    }).join("")+
+    '</div>'+
+    '<div class="dayactions"><button type="button" data-date="'+d+'">Save Progress</button></div>'+
+    '<div class="future-note" id="future-'+d+'" hidden>This date opens on '+n+' December.</div>'+
+    '</article>';
+  });
+  var box=document.getElementById("days");
+  box.innerHTML=html;
+  box.addEventListener("click",function(e){
+    var b=e.target.closest&&e.target.closest("button[data-date]");
+    if(b)saveProgress(b.getAttribute("data-date"));
+  });
+  box.addEventListener("change",function(e){
+    var card=e.target.closest&&e.target.closest(".daycard");
+    if(card)dirty[card.getAttribute("data-date")]=true;
+  });
+  document.getElementById("modeNote").textContent=online
+    ?"Progress is anonymous and shared with everyone who opens this page. You can update your own selections for any past or current date at any time."
+    :"Local-only mode: progress is saved on this device only and is not combined with other participants.";
+}
+
+/* ---------- my own selections. Unsaved ticks are never overwritten by background refreshes ---------- */
+function renderCards(){
+  var today=indiaToday();
+  dates.forEach(function(d){
+    var m=isRec(mine[d])?mine[d]:null;
+    var card=document.getElementById("card-"+d);
+    var future=d>today;
+    card.querySelectorAll('input[type="checkbox"]').forEach(function(cb){
+      if(!dirty[d])cb.checked=!!(m&&m[cb.getAttribute("data-act")]);
+      cb.disabled=future;
+    });
+    var tag=document.getElementById("saved-"+d);
+    tag.hidden=!m;
+    tag.textContent=!m?"":(online?(m.s?"Saved & shared":"Saved on device · will sync"):"Saved on this device");
+    document.getElementById("future-"+d).hidden=!future;
+    var btn=card.querySelector("button");
+    btn.disabled=future;
+    btn.textContent=m?"Update Progress":"Save Progress";
+  });
+  renderMine();
+}
+
+/* ---------- my personal statistics (out of 16 days per activity, 48 in total) ---------- */
+function renderMine(){
+  var c={r:0,tr:0,tf:0},N=dates.length,today=indiaToday();
+  var strip="";
+  dates.forEach(function(d){
+    var m=isRec(mine[d])?mine[d]:{};
+    var tri="",names=[];
+    ACTS.forEach(function(a){
+      var on=!!m[a.k];
+      if(on){c[a.k]++;names.push(a.short);}
+      tri+='<i class="'+a.cls+(on?" on":"")+'"></i>';
+    });
+    var title=dayNum(d)+" Dec: "+(names.length?names.join(", "):"Nothing recorded");
+    strip+='<div class="cell'+(d>today?" future":"")+'" title="'+title+'"><span class="dn">'+dayNum(d)+'</span><div class="tri">'+tri+'</div></div>';
+  });
+  var all=c.r+c.tr+c.tf;
+  function pc(n){return (100*n/N).toFixed(0)+"%";}
+  document.getElementById("myR").textContent=c.r+" / "+N;
+  document.getElementById("myT").textContent=c.tr+" / "+N;
+  document.getElementById("myF").textContent=c.tf+" / "+N;
+  document.getElementById("myAll").textContent=all+" / "+(N*3);
+  document.getElementById("myBars").innerHTML=ACTS.map(function(a){
+    return '<div class="barrow"><b>'+a.short+'</b><div class="track"><div class="fill '+a.cls+'" style="width:'+(c[a.k]/N*100)+'%"></div></div><span>'+c[a.k]+" · "+pc(c[a.k])+'</span></div>';
+  }).join("");
+  document.getElementById("myStrip").innerHTML=strip;
+}
+
+/* ---------- shared dashboard (safe to call on every poll) ---------- */
+function renderDash(){
+  var counts={r:0,tr:0,tf:0};
+  var tbody=document.getElementById("stats");
+  tbody.innerHTML="";
+  var people={};
+  dates.forEach(function(d){
+    var day=Object.assign({},shared[d]||{});
+    if(isRec(mine[d])&&(!online||!mine[d].s))day[uid]=mine[d];   // show my own progress even if not synced yet
+    var c={r:0,tr:0,tf:0};
+    Object.keys(day).forEach(function(k){
+      var x=day[k];
+      if(!isRec(x))return;
+      people[k]=1;
+      ACTS.forEach(function(a){if(x[a.k]===true){c[a.k]++;counts[a.k]++;}});
+    });
+    var tr=document.createElement("tr");
+    [dayNum(d)+" Dec",c.r,c.tr,c.tf,c.r+c.tr+c.tf].forEach(function(v){
+      var td=document.createElement("td");td.textContent=v;tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+  var total=counts.r+counts.tr+counts.tf;
+  var n=Object.keys(people).length;
+  var maxEach=n*dates.length;   // 16 completions per activity, per participant
+  function pct(v){return maxEach?(100*v/maxEach).toFixed(1)+"%":"0%";}
+  document.getElementById("total").textContent=total;
+  document.getElementById("cRec").textContent=counts.r;
+  document.getElementById("cTrn").textContent=counts.tr;
+  document.getElementById("cTaf").textContent=counts.tf;
+  document.getElementById("bars").innerHTML=ACTS.map(function(a){
+    return '<div class="barrow"><b>'+a.short+'</b><div class="track"><div class="fill '+a.cls+'" style="width:'+(maxEach?counts[a.k]/maxEach*100:0)+'%"></div></div><span>'+pct(counts[a.k])+'</span></div>';
+  }).join("");
+  document.getElementById("barNote").textContent="Each bar shows completions out of the maximum possible: 16 days × "+n+" participant"+(n===1?"":"s")+" = "+maxEach+" per activity.";
+  var info=document.getElementById("syncInfo");
+  if(!online){info.className="sync";info.textContent="Local-only mode · this device only";}
+  else if(syncFailed){info.className="sync bad";info.textContent="Could not reach the shared server. Showing the last data received"+(lastSync?" at "+lastSync.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"}):"")+".";}
+  else{info.className="sync";info.textContent=n+" participant"+(n===1?"":"s")+(lastSync?" · updated "+lastSync.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"}):" · loading…");}
+}
+
+/* ---------- server sync (Firebase Realtime Database REST API) ---------- */
+function pushDay(d){
+  var m=mine[d];
+  return fetch(DB+"/"+DB_PATH+"/"+d+"/"+uid+".json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({r:!!m.r,tr:!!m.tr,tf:!!m.tf,t:m.t})})
+    .then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);mine[d].s=true;saveMine();});
+}
+function pushPending(){
+  var jobs=Object.keys(mine).filter(function(d){return isRec(mine[d])&&!mine[d].s&&dates.indexOf(d)>-1;}).map(function(d){return pushDay(d).catch(function(){});});
+  return Promise.all(jobs);
+}
+function pull(){
+  if(!online)return Promise.resolve();
+  return pushPending().then(function(){return fetch(DB+"/"+DB_PATH+".json",{cache:"no-store"});})
+    .then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
+    .then(function(data){shared=(data&&typeof data==="object")?data:{};lastSync=new Date();syncFailed=false;})
+    .catch(function(){syncFailed=true;})
+    .then(function(){renderCards();renderDash();});
+}
+
+/* ---------- save ---------- */
+function saveProgress(date){
+  var card=document.getElementById("card-"+date);
+  var status=document.getElementById("saveStatus");
+  var rec={t:Date.now(),s:false},any=false;
+  ACTS.forEach(function(a){
+    var cb=card.querySelector('input[data-act="'+a.k+'"]');
+    rec[a.k]=!!(cb&&cb.checked);
+    if(rec[a.k])any=true;
+  });
+  if(!any&&!isRec(mine[date])){status.textContent="Please tick at least one activity before saving.";return;}
+  mine[date]=rec;
+  delete dirty[date];
+  var stored=saveMine();
+  renderCards();renderDash();
+  var label=dayNum(date)+" December";
+  if(!online){
+    status.textContent=stored?"✓ Your progress for "+label+" is saved on this device.":"Your progress is counted on this open page, but this browser is blocking storage.";
+    return;
+  }
+  status.textContent="Saving your progress for "+label+"…";
+  pushDay(date).then(function(){status.textContent="✓ Your progress for "+label+" is saved and added to the shared dashboard.";})
+    .catch(function(){status.textContent="Saved on this device, but the shared server could not be reached. It will sync automatically when you are back online.";})
+    .then(pull);
+}
+
+buildCards();
+readMine();
+renderCards();
+renderDash();
+if(online){
+  pull();
+  setInterval(pull,POLL_MS);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)pull();});
+  window.addEventListener("online",pull);
+}
+})();
+</script>
+</body>
+</html>
